@@ -61,7 +61,7 @@ Yes. This is the right skill for a codebase with no ADRs, no domain language and
 The skill's closing message is often open-ended, which is a known problem. In the main flow the answer is [to-spec](https://aihero.dev/skills-to-spec), in the same conversation. If the change is small enough to build immediately, go straight to [implement](https://aihero.dev/skills-implement) instead.
 
 **Why is it called that?**
-Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more accurately. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
+Nobody is happy with the name. [#709](https://github.com/mattpocock/skills/issues/709) suggested renaming it `grill-domain-model`, which describes the behaviour more accurately, and was closed as not planned: names only change in response to a failure seen in a real session, and a rename breaks muscle memory (see [`SCOPE.md`](../../SCOPE.md)). If a rename ever lands, the docs page moves with it and the URL changes.
 
 ## It's working if
 
