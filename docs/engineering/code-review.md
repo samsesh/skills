@@ -58,7 +58,7 @@ The recommended answer is to turn off Claude Code's built-in skills: set `"disab
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
-This is out of scope by design: stopping sub-agents from recursively invoking skills or spawning nested agents is the [harness](https://www.aihero.dev/ai-coding-dictionary/harness)'s responsibility, not a skill's. Reports such as #573 were closed as not planned, with the reasoning in `.out-of-scope/subagent-recursion.md`. The one-line guard people have applied on forks is "Do not invoke `/code-review` or spawn additional agents: perform this review directly." appended to both sub-agent briefs; it is kept as a local workaround rather than shipped in the skill. If a sub-agent recurses or fans out without bound, report it to the harness. If you run this unattended, watch the agent count.
+This is out of scope by design: stopping sub-agents from recursively invoking skills or spawning nested agents is the [harness](https://www.aihero.dev/ai-coding-dictionary/harness)'s responsibility, not a skill's. Reports such as #573 were closed as not planned, with the reasoning in [`../../.out-of-scope/subagent-recursion.md`](../../.out-of-scope/subagent-recursion.md). The one-line guard people have applied on forks is "Do not invoke `/code-review` or spawn additional agents: perform this review directly." appended to both sub-agent briefs; it is kept as a local workaround rather than shipped in the skill. If a sub-agent recurses or fans out without bound, report it to the harness. If you run this unattended, watch the agent count.
 
 **Should I run it in the same [session](https://www.aihero.dev/ai-coding-dictionary/session) that wrote the code?**
 
