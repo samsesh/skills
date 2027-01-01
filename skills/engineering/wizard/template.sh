@@ -136,7 +136,11 @@ ask_secret() {
       printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
     fi
     input=""
-    read -rs input || rc=1
+    # -n reads the terminal character by character, so pastes longer than the
+    # terminal's canonical line buffer (macOS caps it at 1024 bytes) are intact;
+    # Backspace arrives as a control character, so paste rather than type.
+    read -rs -n 65536 input || rc=1
+    input="${input//[[:cntrl:]]/}"
     printf '\n'
     (( existing_rc == 2 && !rc )) && [[ -z "$input" ]] || break
     warn "couldn't read the saved $key in $ENV_FILE, so enter it again"
@@ -151,6 +155,10 @@ ask_secret() {
 # a symlink and keeps an existing file's mode.
 write_env() {
   local key="$1" value="$2" tmp sq="'\\''"
+  if [[ "$value" == *$'\n'* ]]; then
+    warn "couldn't write $key: a single-line .env entry can't hold a newline; leave .env unchanged"
+    return 1
+  fi
   [[ -e "$ENV_FILE" ]] || (umask 077 && : > "$ENV_FILE")
   tmp=$(mktemp)
   grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
