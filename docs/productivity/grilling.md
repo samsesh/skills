@@ -70,7 +70,7 @@ No, and a cap is out of scope on purpose. Some plans need three questions and so
 `grill-me` is a one-line skill whose whole body is "run a `/grilling` session", so it needs this skill installed too. The same is true of `grill-with-docs`, which additionally needs [domain-modeling](https://aihero.dev/skills-domain-modeling). Installing the whole set avoids the problem; installing selectively means installing the primitives as well.
 
 **`grill-with-docs` ran, but it never loaded `grilling`.**
-This is a real bug, still unfixed, and users report it across [harnesses](https://www.aihero.dev/ai-coding-dictionary/harness) and models. A skill that names another skill does not reliably cause that skill to load, and `grill-with-docs` names two. The sign is a session that asks everything at once with no recommendations. That means the model is improvising an interview rather than running this one. Asking the agent directly whether it loaded `grilling` and `domain-modeling` usually recovers it.
+This was fixed in v1.3.0 ([#426](https://github.com/mattpocock/skills/issues/426), [#878](https://github.com/mattpocock/skills/issues/878)): `grill-with-docs` now says explicitly `Call the Skill tool twice, for "grilling" and "domain-modeling"`, instead of relying on prose to name the other skills. The remaining failure is the model skipping that explicit call. The sign is still a session that asks everything at once with no recommendations, meaning the model is improvising an interview rather than running this one. Asking the agent directly whether it loaded `grilling` and `domain-modeling` usually recovers it.
 
 ## It's working if
 
