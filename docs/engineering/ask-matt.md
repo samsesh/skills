@@ -62,7 +62,7 @@ This is also a real bug, and also not fixed. The router answers from its own one
 
 **Why is it prose instead of a numbered checklist?**
 
-It is a fair complaint. An open issue argues that most of the routing is deterministic and that the narrative makes it hard to scan. Nothing stops you asking for the compressed form: "just give me the sequence" gets you the sequence. The prose carries the conditional part: the branches, where a human decision is expected, and where to clear or compact between steps. A flat checklist drops exactly that.
+It is a fair complaint. [#591](https://github.com/mattpocock/skills/issues/591) proposed replacing the prose with a concise workflow guide for deterministic routing, arguing that the narrative makes it hard to scan. It was closed as not planned: it was a proposed rewrite rather than a report of an `ask-matt` run that routed someone badly (see [`SCOPE.md`](../../SCOPE.md)). Nothing stops you asking for the compressed form: "just give me the sequence" gets you the sequence. The prose carries the conditional part: the branches, where a human decision is expected, and where to clear or compact between steps. A flat checklist drops exactly that.
 
 **Can it route over my own skills, or another author's?**
 
