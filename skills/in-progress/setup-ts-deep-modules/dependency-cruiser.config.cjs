@@ -47,6 +47,17 @@ module.exports = {
       },
     },
     {
+      name: "implementation-cannot-import-entrypoints",
+      comment:
+        "Implementation in lib/ depends on other internals, never on its own package's entry points: definitions belong in lib/, with entry points delegating to it.",
+      severity: "error",
+      // importer is in lib/ of package $1; $1 in `to.path` is the target package
+      from: { path: `^${R}/([^/]+)/lib/` },
+      to: {
+        path: `^${R}/$1/[^/]+$`,
+      },
+    },
+    {
       name: "tests-through-entrypoints",
       comment:
         "A package's tests exercise it through its entry points like everyone else: they may import any package's entry points and their own tests/ fixtures, but never any package's internals, not even their own.",
