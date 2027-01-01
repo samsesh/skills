@@ -59,7 +59,7 @@ When you pick a candidate, a [grilling](https://aihero.dev/skills-grilling) sess
 
 **It grilled me for an hour about one idea instead of showing me options. Can I turn that off?**
 
-Yes. Say so when you invoke it ("don't grill me, just show the report"). This is the most common complaint about the skill. One user liked it as "a convenient way to get a thorough analysis of improvements," but after the grilling loop was added, found it "borderline unusable." In their sessions it proposed a single solution and then asked "10's or 100's of questions." The design intent is that the report comes first, and the grilling starts only on a candidate you chose. But weaker [models](https://www.aihero.dev/ai-coding-dictionary/model) skip straight to an interview about the first idea they had. Results in that thread vary a lot by model. It is an open issue, and the skill does not yet have a documented no-grill mode.
+The report comes first: the skill explores, lists every candidate in an HTML report with a recommendation strength and a top pick, then stops and asks which one to explore. Grilling starts only on the candidate you pick, so if you don't want any grilling, stop after the report. That reshaped behaviour closed the original complaint ([#274](https://github.com/mattpocock/skills/issues/274), closed as completed). Weaker [models](https://www.aihero.dev/ai-coding-dictionary/model) sometimes still jump straight to interviewing you about the first idea they had; if a run on the current version does that, open a new issue with that run.
 
 **The report opened as unstyled raw HTML with no diagrams. What happened?**
 
